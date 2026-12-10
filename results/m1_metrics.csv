@@ -1,0 +1,2 @@
+model,intercept_billion,area_coef_billion_per_m2,cv_mae_billion,test_mae_billion,test_rmse_billion,test_r2
+M1,-0.09660432236840677,0.094126631145111,1.127445415928091,1.132169581029472,2.087601175817522,0.5414323280926037

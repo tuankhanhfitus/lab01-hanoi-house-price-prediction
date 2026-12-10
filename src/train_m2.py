@@ -7,24 +7,18 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import KFold, cross_val_score, train_test_split
+from sklearn.model_selection import KFold, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 from src.evaluation import compare_test_predictions, save_test_predictions
 
+from src.lab01_data import load_split
+
 NUMERIC = ["Diện tích", "Số tầng", "Số phòng ngủ"]
 CATEGORY = "Loại hình nhà ở"
 FEATURES = [*NUMERIC, CATEGORY]
 TARGET = "Total_Price_Billion"
-
-
-def load_split(csv_path):
-    """Apply the provisional cohort and split to the reference CSV."""
-    data = pd.read_csv(csv_path)
-    data = data.loc[data["Thành phố"].str.strip().eq("Hà Nội")].drop_duplicates()
-    data = data.loc[data["Diện tích"].gt(0) & data[TARGET].gt(0)].reset_index(drop=True)
-    return train_test_split(data, test_size=0.2, random_state=42)
 
 
 def build_m2():

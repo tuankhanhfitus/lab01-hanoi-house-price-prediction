@@ -6,7 +6,7 @@ Nhóm dùng ba mô hình hồi quy tuyến tính để đo mức thay đổi c�
 
 | Thành viên | Phần việc | Nơi thêm bài |
 |---|---|---|
-| **Phát Dương** | Chuẩn bị dữ liệu, chốt tập train/test chung và làm M1 với diện tích | `Datasets/`, `m1/` |
+| **Phát Dương** | Chuẩn bị dữ liệu, chốt tập train/test chung và làm M1 với diện tích | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` |
 | **Khanh Nguyen** | M2 với diện tích, số tầng, số phòng ngủ và loại hình nhà ở. Viết hàm đánh giá chung và ghép bảng kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` |
 | **Khánh Lê** | M3 thêm quận vào M2. Làm app Streamlit và quay video demo | `m3/`, `app/` |
 
@@ -40,7 +40,7 @@ Kết quả thử M2 trên cách chia 80/20 với seed 42 là **MAE 1,0993 tỷ 
 
 ## Ghép phần của ba thành viên
 
-1. Phát Dương chốt dữ liệu và cách chia. Hiện cả nhóm có thể dùng `load_split()` trong `src/train_m2.py` để bắt đầu. Nếu quy trình chia thay đổi, cập nhật hàm dùng chung và chạy lại cả ba mô hình. Giữ chỉ số gốc của các dòng test.
+1. Dùng `load_split()` trong `src/lab01_data.py` để đọc dữ liệu và chia tập chung. Notebook M1 xuất danh sách dòng và fold. Xem [hướng dẫn M1](notebooks/M1_README.md).
 2. Mỗi mô hình xuất CSV bằng `src.evaluation.save_test_predictions()` vào `results/M1_test_predictions.csv`, `results/M2_test_predictions.csv` hoặc `results/M3_test_predictions.csv` tương ứng. Cách gọi có ví dụ trong [hướng dẫn M1](notebooks/M1_README.md).
 3. Chạy lại lệnh M2 để cập nhật `results/model_comparison.csv`. Hàm so sánh kiểm tra ID dòng và giá thực tế trước khi tính điểm. Nếu chọn mô hình cho app, so sánh MAE kiểm định chéo trên train với cùng năm fold rồi dùng tập test để báo cáo cuối.
 4. Mỗi người làm trên nhánh riêng, chẳng hạn `m1-phat-duong`, `m2-khanh-nguyen`, `m3-app-khanh-le`, rồi mở pull request vào `main`. File dữ liệu thô và CSV dự đoán từng dòng được bỏ qua trong Git. Nhóm có thể trao đổi các CSV dự đoán riêng để ghép bảng.

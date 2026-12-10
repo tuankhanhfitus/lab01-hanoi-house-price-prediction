@@ -1,16 +1,7 @@
-# M1 — Phát Dương
+# M1 · Dương Châu Phát
 
-Thêm notebook hoặc mã huấn luyện M1 tại đây. Dùng `Diện tích` để dự đoán `Total_Price_Billion`. Sau khi fit trên train chung, xuất dự đoán từ notebook hoặc script chạy tại thư mục gốc:
+Đặt tệp nguồn tại `data/final.csv` theo [hướng dẫn dữ liệu](../data/README.md). Cài các thư viện từ `requirements.txt` và chạy toàn bộ [notebook M1](M1_Duong_Chau_Phat.ipynb) trong Jupyter hoặc VS Code.
 
-```python
-from src.evaluation import save_test_predictions
+Notebook kiểm tra dữ liệu, huấn luyện hồi quy tuyến tính với diện tích và lưu biểu đồ cùng các chỉ số ở `results/`. Tệp `results/M1_test_predictions.csv` được tạo trên máy khi chạy notebook. Sau đó có thể chạy `py -m src.train_m2 --csv data/final.csv` từ thư mục gốc để cập nhật bảng so sánh M1 và M2.
 
-features = ["Diện tích"]
-save_test_predictions(
-    test["Total_Price_Billion"],
-    model.predict(test[features]),
-    "results/M1_test_predictions.csv",
-)
-```
-
-Bàn giao biểu đồ diện tích–giá, kết quả và mô tả làm sạch dữ liệu.
+Xem [phần báo cáo M1](../reports/m1.md) để biết hệ số và cách diễn giải.
