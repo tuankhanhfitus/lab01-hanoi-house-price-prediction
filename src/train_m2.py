@@ -21,16 +21,20 @@ FEATURES = [*NUMERIC, CATEGORY]
 TARGET = "Total_Price_Billion"
 
 
-def build_m2():
-    category_pipeline = Pipeline([
-        ("impute", SimpleImputer(strategy="most_frequent")),
-        ("encode", OneHotEncoder(drop="first", handle_unknown="ignore")),
-    ])
-    preprocess = ColumnTransformer([
-        ("numeric", SimpleImputer(strategy="median"), NUMERIC),
-        ("housing_type", category_pipeline, [CATEGORY]),
-    ], verbose_feature_names_out=False)
+def build_regression(categorical_fields):
+    transformers = [("numeric", SimpleImputer(strategy="median"), NUMERIC)]
+    for name, column in categorical_fields:
+        category_pipeline = Pipeline([
+            ("impute", SimpleImputer(missing_values=pd.NA, strategy="most_frequent")),
+            ("encode", OneHotEncoder(drop="first", handle_unknown="ignore")),
+        ])
+        transformers.append((name, category_pipeline, [column]))
+    preprocess = ColumnTransformer(transformers, verbose_feature_names_out=False)
     return Pipeline([("preprocess", preprocess), ("regression", LinearRegression())])
+
+
+def build_m2():
+    return build_regression([("housing_type", CATEGORY)])
 
 
 def run_m2(train, test, output_dir):

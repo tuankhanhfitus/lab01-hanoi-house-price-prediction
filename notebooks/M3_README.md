@@ -1,3 +1,5 @@
-# M3 — Khánh Lê
+# M3 · Khánh Lê
 
-Thêm notebook hoặc mã huấn luyện M3 tại đây. Dùng `Diện tích`, `Số tầng`, `Số phòng ngủ`, `Loại hình nhà ở` và `Quận`. Fit tiền xử lý và mô hình trên train. Xuất dự đoán test bằng `save_test_predictions()` vào `results/M3_test_predictions.csv` theo mẫu của M1. Bàn giao thông số đầu vào và pipeline của mô hình nếu được chọn cho app.
+Đặt CSV tại `data/final.csv` theo [hướng dẫn dữ liệu](../data/README.md). Cài `requirements.txt`, chọn kernel của môi trường đó và chạy toàn bộ [notebook M3](M3_Khanh_Le.ipynb). Có thể chạy cùng quy trình từ thư mục gốc bằng `python -m src.train_m3 --csv data/final.csv`.
+
+Kết quả trong `results/` gồm bảng so sánh test, MAE kiểm định chéo, hệ số M3, dự đoán từng dòng của ba mô hình và pipeline cho app. Git bỏ qua dự đoán từng dòng và pipeline đã huấn luyện. Xem [cách mở app](../app/README.md) và [báo cáo M3](../reports/m3.md).
