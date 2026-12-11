@@ -1,56 +1,96 @@
 # Lab 01 — Dự đoán giá rao bán nhà ở Hà Nội
 
-Nhóm dùng ba mô hình hồi quy tuyến tính để đo mức thay đổi của sai số khi thêm đặc điểm căn nhà và quận. Biến mục tiêu là `Total_Price_Billion` (tỷ đồng). Các cột đơn giá bị loại khỏi đầu vào vì được dùng để tính biến mục tiêu.
+## 1. Bài toán
 
-## Phân công
+So sánh ba cấu hình hồi quy tuyến tính (Linear Regression) để xác định mức cải thiện dự đoán khi bổ sung đặc điểm nhà và quận. Đầu ra là `Total_Price_Billion` (tỷ đồng), tức giá rao bán, không phải giá giao dịch thực tế.
 
-| Thành viên | Phần việc | Nơi thêm bài |
+| Mô hình | Đầu vào |
+|---|---|
+| M1 | Diện tích (m²) |
+| M2 | Diện tích, số tầng, số phòng ngủ, loại hình nhà ở |
+| M3 | Các đặc trưng của M2 và quận |
+
+Không dùng đơn giá làm đặc trưng vì đơn giá tham gia xây dựng biến mục tiêu.
+
+## 2. Phân công
+
+| Thành viên | Phụ trách | Tệp liên quan |
 |---|---|---|
-| **Dương Châu Phát (24127480)** | Chuẩn bị dữ liệu, chốt tập train/test chung và làm M1 với diện tích | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` |
-| **Nguyễn Tuấn Khanh (24127415)** | M2 với diện tích, số tầng, số phòng ngủ và loại hình nhà ở. Viết hàm đánh giá chung và ghép bảng kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` |
-| **Lê Văn Quốc Khánh (24127418)** | M3 thêm quận vào M2. Làm app Streamlit và quay video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` |
+| Dương Châu Phát (24127480) | Dữ liệu, chia tập chung, M1 | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` |
+| Nguyễn Tuấn Khanh (24127415) | M2, hàm đánh giá chung, so sánh kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` |
+| Lê Văn Quốc Khánh (24127418) | M3, Streamlit, video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` |
 
-## Cấu trúc repo
+## 3. Cấu trúc repository
 
 ```text
 .
-├── data/             Hướng dẫn chuẩn bị dữ liệu chung
-├── notebooks/        Notebook của ba mô hình
-├── src/              Mã huấn luyện và hàm đánh giá dùng chung
-├── app/              App Streamlit và hướng dẫn chạy
-├── results/          Bảng so sánh, hệ số và kết quả kiểm định chéo
-├── reports/          Nội dung báo cáo theo mô hình
-├── docs/             Phân công và hướng dẫn chạy notebook
+├── app/          Ứng dụng Streamlit
+├── data/         Hướng dẫn tải và chuẩn bị dữ liệu
+├── demo/         Video minh họa
+├── docs/         Hướng dẫn và checklist nộp bài
+├── notebooks/    Notebook M1, M2, M3
+├── reports/      Báo cáo theo mô hình và báo cáo tổng hợp
+├── results/      Metrics, hệ số, kết quả kiểm định chéo
+├── scripts/      Kiểm tra kết quả tái lập
+├── src/          Tiền xử lý, huấn luyện, đánh giá
 ├── requirements.txt
 └── README.md
 ```
 
-## Chạy M2 trên Windows
+## 4. Dữ liệu và môi trường
 
-1. Tải [final.csv](https://github.com/DYouth572/predicting_house_prices/blob/main/Datasets/final.csv) bằng nút tải file gốc. Đặt tại `data/final.csv`.
-2. Mở PowerShell tại thư mục repo, dùng Python 3.11 trở lên và chạy:
+- Python 3.11 (khuyến nghị dùng cùng phiên bản khi huấn luyện và chạy ứng dụng).
+- Tải [final.csv](https://github.com/DYouth572/predicting_house_prices/blob/ed3795056a094ce19ba7a30ef7e0c301056f5a13/Datasets/final.csv) tại commit cố định `ed3795056a094ce19ba7a30ef7e0c301056f5a13`, chọn tải file gốc và lưu tại `data/final.csv`.
+- Xem [quy trình dữ liệu](data/README.md). Phiên bản này có 66.533 bản ghi hợp lệ; chia 80/20, seed 42: 53.226 train, 13.307 test. Ba mô hình dùng chung các bản ghi test và năm fold trên train.
+
+## 5. Chạy toàn bộ project trên Windows
+
+Mở PowerShell tại thư mục gốc của repository, sau khi đã tải CSV:
 
 ```powershell
-py -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m src.train_m3 --csv data/final.csv
+.\.venv\Scripts\python.exe scripts/check_reproduction.py
+.\.venv\Scripts\python.exe -m streamlit run app/app.py
+```
+
+Lệnh `src.train_m3` thực hiện thí nghiệm cho **cả ba mô hình**, ghi lại bảng so sánh, MAE kiểm định chéo, hệ số M3 và tạo `results/app_pipeline.joblib`. Mô hình cho ứng dụng được chọn bằng MAE kiểm định chéo trên train; không chọn theo test.
+
+Mở địa chỉ local được Streamlit in ra, nhập thông tin nhà và chọn **Dự đoán**. Thay đổi diện tích hoặc quận để kiểm tra giá và biểu đồ. Dùng cùng môi trường Python để tạo và đọc pipeline.
+
+Chạy riêng M2 nếu cần:
+
+```powershell
 .\.venv\Scripts\python.exe -m src.train_m2 --csv data/final.csv
 ```
 
-Kết quả thử M2 trên cách chia 80/20 với seed 42 là **MAE 1,0993 tỷ đồng**, **RMSE 2,0126 tỷ đồng**, **R² 0,5738**. Xem [báo cáo M2](reports/m2.md) và [hướng dẫn mở notebook](docs/M2_SETUP.md).
+Hướng dẫn chi tiết: [M1](notebooks/M1_README.md) · [M2](docs/M2_SETUP.md) · [M3](notebooks/M3_README.md) · [Streamlit](app/README.md).
 
-## Chạy M3 và ứng dụng
+## 6. Kết quả đã công bố
 
-Xem [hướng dẫn M3](notebooks/M3_README.md) để tái lập bảng kết quả của cả ba mô hình, sau đó mở app theo [hướng dẫn Streamlit](app/README.md). [Báo cáo M3](reports/m3.md) trình bày kết quả và cách chọn pipeline. [Video demo](demo/lab01_m3_demo.mp4) minh họa cách dùng app.
+| Mô hình | MAE CV (tỷ đồng) | MAE test (tỷ đồng) | RMSE test (tỷ đồng) | R² test |
+|---|---:|---:|---:|---:|
+| M1 | 1,1274 | 1,1322 | 2,0876 | 0,5414 |
+| M2 | 1,0863 | 1,0993 | 2,0126 | 0,5738 |
+| M3 | 1,0146 | 1,0235 | 1,8340 | 0,6461 |
 
-## Ghép phần của ba thành viên
+Nguồn: [kết quả test](results/model_comparison.csv), [kiểm định chéo](results/cv_mae.csv), [hệ số M3](results/M3_coefficients.csv). Số liệu được làm tròn từ kết quả đã lưu trong repository.
 
-1. Dùng `load_split()` trong `src/lab01_data.py` để đọc dữ liệu và chia tập chung. Notebook M1 xuất danh sách dòng và fold. Xem [hướng dẫn M1](notebooks/M1_README.md).
-2. Mỗi mô hình xuất CSV bằng `src.evaluation.save_test_predictions()` vào `results/M1_test_predictions.csv`, `results/M2_test_predictions.csv` hoặc `results/M3_test_predictions.csv` tương ứng. Cách gọi có ví dụ trong [hướng dẫn M1](notebooks/M1_README.md).
-3. Chạy `python -m src.train_m3 --csv data/final.csv` để tái tạo dự đoán của cả ba mô hình, cập nhật `results/model_comparison.csv` và lưu pipeline cho app. Hàm so sánh kiểm tra ID dòng và giá thực tế trước khi tính điểm. Mô hình cho app được chọn theo MAE trên cùng năm fold train.
-4. Mỗi người làm trên nhánh riêng, chẳng hạn `m1-phat-duong`, `m2-khanh-nguyen`, `m3-app-khanh-le`, rồi mở pull request vào `main`. File dữ liệu thô và CSV dự đoán từng dòng được bỏ qua trong Git. Nhóm có thể trao đổi các CSV dự đoán riêng để ghép bảng.
+M3 có MAE CV thấp nhất, đồng thời giảm MAE test khoảng 9,6% so với M1. R² của M3 biểu thị mức giảm sai số bình phương so với dự đoán bằng trung bình trên tập test, không phải phần trăm căn nhà được dự đoán đúng. Kết quả áp dụng cho dữ liệu và cách chia đã sử dụng; hệ số không chứng minh quan hệ nhân quả. Do thiếu mã định danh căn nhà, các tin đăng lại có thể xuất hiện ở cả train và test.
 
-## Bài nộp
-[Báo cáo tổng hợp Lab 01](reports/Lab01_report.pdf)
-Xem [phân công chi tiết](docs/Phan_cong_Lab01.pdf).
+## 7. Báo cáo và bài nộp
 
-Nguồn tham khảo: [DYouth572/predicting_house_prices](https://github.com/DYouth572/predicting_house_prices).
+- Báo cáo chi tiết: [M1](reports/m1.md), [M2](reports/m2.md), [M3](reports/m3.md).
+- Báo cáo tổng hợp: `reports/Lab01_report.pdf` (đảm bảo PDF cuối cùng có trong hồ sơ nộp).
+- [Video demo](demo/lab01_m3_demo.mp4).
+- [Checklist và hướng dẫn đóng gói](docs/SUBMISSION_CHECKLIST.md).
+- [Các nội dung cần rà soát trong báo cáo](docs/REPORT_REVIEW.md).
+
+Nhóm cử một đại diện nộp `Group [Group-ID].zip` theo đề. Không cần commit dữ liệu thô, môi trường ảo hoặc pipeline sinh ra khi chạy; phải cung cấp đường dẫn dữ liệu có thể truy cập và giữ môi trường phụ thuộc trong bài nộp.
+
+## 8. Nguồn tham khảo
+
+- [DYouth572/predicting_house_prices — phiên bản dữ liệu cố định](https://github.com/DYouth572/predicting_house_prices/tree/ed3795056a094ce19ba7a30ef7e0c301056f5a13).
+- Machine Learning — Lab 01: Linear Regression Project (đề bài thực hành).
