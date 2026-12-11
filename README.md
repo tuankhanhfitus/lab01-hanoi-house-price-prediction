@@ -50,7 +50,7 @@ Xem [hướng dẫn M3](notebooks/M3_README.md) để tái lập bảng kết qu
 4. Mỗi người làm trên nhánh riêng, chẳng hạn `m1-phat-duong`, `m2-khanh-nguyen`, `m3-app-khanh-le`, rồi mở pull request vào `main`. File dữ liệu thô và CSV dự đoán từng dòng được bỏ qua trong Git. Nhóm có thể trao đổi các CSV dự đoán riêng để ghép bảng.
 
 ## Bài nộp
-
+[Báo cáo tổng hợp Lab 01](reports/Lab01_report.pdf)
 Một đại diện nộp `Group [Group-ID].zip` gồm dữ liệu hoặc link, mã nguồn hoặc link repo nhóm, file môi trường, video demo và báo cáo PDF. Xem [phân công chi tiết](docs/Phan_cong_Lab01.pdf).
 
 Nguồn tham khảo: [DYouth572/predicting_house_prices](https://github.com/DYouth572/predicting_house_prices).
