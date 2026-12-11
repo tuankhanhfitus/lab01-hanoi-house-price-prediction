@@ -6,9 +6,9 @@ Nhóm dùng ba mô hình hồi quy tuyến tính để đo mức thay đổi c�
 
 | Thành viên | Phần việc | Nơi thêm bài |
 |---|---|---|
-| **Phát Dương** | Chuẩn bị dữ liệu, chốt tập train/test chung và làm M1 với diện tích | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` |
-| **Khanh Nguyen** | M2 với diện tích, số tầng, số phòng ngủ và loại hình nhà ở. Viết hàm đánh giá chung và ghép bảng kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` |
-| **Khánh Lê** | M3 thêm quận vào M2. Làm app Streamlit và quay video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` |
+| **Dương Châu Phát (24127480)** | Chuẩn bị dữ liệu, chốt tập train/test chung và làm M1 với diện tích | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` |
+| **Nguyễn Tuấn Khanh (24127415)** | M2 với diện tích, số tầng, số phòng ngủ và loại hình nhà ở. Viết hàm đánh giá chung và ghép bảng kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` |
+| **Lê Văn Quốc Khánh (24127418)** | M3 thêm quận vào M2. Làm app Streamlit và quay video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` |
 
 ## Cấu trúc repo
 

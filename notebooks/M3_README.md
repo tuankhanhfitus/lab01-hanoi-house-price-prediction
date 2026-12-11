@@ -1,4 +1,4 @@
-# M3 · Khánh Lê
+# M3 · Lê Văn Quốc Khánh (24127418)
 
 Đặt CSV tại `data/final.csv` theo [hướng dẫn dữ liệu](../data/README.md). Cài `requirements.txt`, chọn kernel của môi trường đó và chạy toàn bộ [notebook M3](M3_Khanh_Le.ipynb). Có thể chạy cùng quy trình từ thư mục gốc bằng `python -m src.train_m3 --csv data/final.csv`.
 

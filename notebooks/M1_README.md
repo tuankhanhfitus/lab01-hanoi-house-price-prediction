@@ -1,4 +1,4 @@
-# M1 · Dương Châu Phát
+# M1 · Dương Châu Phát (24127480)
 
 Đặt tệp nguồn tại `data/final.csv` theo [hướng dẫn dữ liệu](../data/README.md). Cài các thư viện từ `requirements.txt` và chạy toàn bộ [notebook M1](M1_Duong_Chau_Phat.ipynb) trong Jupyter hoặc VS Code.
 

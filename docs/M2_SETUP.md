@@ -1,4 +1,4 @@
-# Lab 01 — Phần của Khanh Nguyen
+# Lab 01 — Phần của Nguyễn Tuấn Khanh (24127415)
 
 M2 dự đoán tổng giá rao bán nhà ở Hà Nội (tỷ đồng) từ diện tích, số tầng, số phòng ngủ và loại hình nhà. Biến đích là `Total_Price_Billion`. Các cột đơn giá bị loại vì dùng để tính biến đích.
 
@@ -16,7 +16,7 @@ Có thể mở `notebooks/M2_Khanh_Nguyen.ipynb` bằng VS Code với kernel tr�
 
 ## Ghép kết quả với M1 và M3
 
-1. Đối chiếu `load_split()` với dữ liệu và cách chia Phát Dương bàn giao. Mã hiện tại đọc CSV gốc đã xử lý, giữ Hà Nội, bỏ trùng toàn dòng, giữ diện tích và giá dương, đánh lại chỉ số rồi chia 80/20 với seed 42. Nếu nhóm dùng bộ chia khác, cả ba lấy cùng cặp DataFrame train/test và truyền trực tiếp vào `run_m2(train, test, "results")`. Giữ nguyên chỉ số dòng sau khi chia.
+1. Đối chiếu `load_split()` với dữ liệu và cách chia Dương Châu Phát (24127480) bàn giao. Mã hiện tại đọc CSV gốc đã xử lý, giữ Hà Nội, bỏ trùng toàn dòng, giữ diện tích và giá dương, đánh lại chỉ số rồi chia 80/20 với seed 42. Nếu nhóm dùng bộ chia khác, cả ba lấy cùng cặp DataFrame train/test và truyền trực tiếp vào `run_m2(train, test, "results")`. Giữ nguyên chỉ số dòng sau khi chia.
 2. Hai bạn dùng hàm chung để xuất kết quả theo đúng tên `results/M1_test_predictions.csv` và `results/M3_test_predictions.csv`. Ví dụ cho M1:
 
    ```python

@@ -1,4 +1,4 @@
-# Ứng dụng Streamlit · Khánh Lê
+# Ứng dụng Streamlit · Lê Văn Quốc Khánh (24127418)
 
 Tải CSV theo [hướng dẫn dữ liệu](../data/README.md). Từ thư mục gốc, chạy các lệnh sau trong PowerShell với Python 3.11 trở lên.
 
