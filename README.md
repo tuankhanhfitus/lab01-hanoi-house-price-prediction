@@ -27,7 +27,7 @@ Không dùng đơn giá làm đặc trưng vì đơn giá tham gia xây dựng b
 ├── app/          Ứng dụng Streamlit
 ├── data/         Hướng dẫn tải và chuẩn bị dữ liệu
 ├── demo/         Video minh họa
-├── docs/         Hướng dẫn và checklist nộp bài
+├── docs/         Hướng dẫn thực hiện
 ├── notebooks/    Notebook M1, M2, M3
 ├── reports/      Báo cáo theo mô hình và báo cáo tổng hợp
 ├── results/      Metrics, hệ số, kết quả kiểm định chéo
@@ -83,10 +83,8 @@ M3 có MAE CV thấp nhất, đồng thời giảm MAE test khoảng 9,6% so v�
 ## 7. Báo cáo và bài nộp
 
 - Báo cáo chi tiết: [M1](reports/m1.md), [M2](reports/m2.md), [M3](reports/m3.md).
-- Báo cáo tổng hợp: `reports/Lab01_report.pdf` (đảm bảo PDF cuối cùng có trong hồ sơ nộp).
+- [Báo cáo tổng hợp (PDF)](reports/Lab01_report.pdf).
 - [Video demo](demo/lab01_m3_demo.mp4).
-- [Checklist và hướng dẫn đóng gói](docs/SUBMISSION_CHECKLIST.md).
-- [Các nội dung cần rà soát trong báo cáo](docs/REPORT_REVIEW.md).
 
 Nhóm cử một đại diện nộp `Group [Group-ID].zip` theo đề. Không cần commit dữ liệu thô, môi trường ảo hoặc pipeline sinh ra khi chạy; phải cung cấp đường dẫn dữ liệu có thể truy cập và giữ môi trường phụ thuộc trong bài nộp.
 
