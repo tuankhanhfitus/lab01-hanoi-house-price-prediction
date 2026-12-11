@@ -51,6 +51,6 @@ Xem [hướng dẫn M3](notebooks/M3_README.md) để tái lập bảng kết qu
 
 ## Bài nộp
 [Báo cáo tổng hợp Lab 01](reports/Lab01_report.pdf)
-Một đại diện nộp `Group [Group-ID].zip` gồm dữ liệu hoặc link, mã nguồn hoặc link repo nhóm, file môi trường, video demo và báo cáo PDF. Xem [phân công chi tiết](docs/Phan_cong_Lab01.pdf).
+Xem [phân công chi tiết](docs/Phan_cong_Lab01.pdf).
 
 Nguồn tham khảo: [DYouth572/predicting_house_prices](https://github.com/DYouth572/predicting_house_prices).
