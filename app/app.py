@@ -86,9 +86,12 @@ with result_column:
     else:
         sample = pd.DataFrame([submitted], columns=features)
         price = pipeline.predict(sample)[0]
-        formatted_price = f"{price:.3f}".replace(".", ",")
-        st.metric("Giá rao bán ước tính", f"{formatted_price} tỷ đồng")
-        st.subheader("Giá dự đoán theo diện tích")
-        curve = price_chart(pipeline, features, submitted, bundle["numeric"][AREA])
-        draw_price_chart(curve, submitted[AREA])
-        st.caption("Điểm cam đánh dấu diện tích vừa nhập. Các đầu vào khác giữ nguyên.")
+        if not np.isfinite(price) or price <= 0:
+            st.warning("Mô hình không đưa ra được mức giá hợp lệ cho thông tin đã nhập.")
+        else:
+            formatted_price = f"{price:.3f}".replace(".", ",")
+            st.metric("Giá rao bán ước tính", f"{formatted_price} tỷ đồng")
+            st.subheader("Giá dự đoán theo diện tích")
+            curve = price_chart(pipeline, features, submitted, bundle["numeric"][AREA])
+            draw_price_chart(curve.loc[np.isfinite(curve[PRICE]) & curve[PRICE].gt(0)], submitted[AREA])
+            st.caption("Điểm cam đánh dấu diện tích vừa nhập. Các đầu vào khác giữ nguyên.")

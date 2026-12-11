@@ -4,7 +4,7 @@ M2 dự đoán tổng giá rao bán nhà ở Hà Nội (tỷ đồng) từ diệ
 
 ## Chạy trên Windows với Python 3.11 trở lên
 
-Mở terminal trong thư mục gốc của repo. Tải [final.csv](https://github.com/DYouth572/predicting_house_prices/blob/main/Datasets/final.csv), tạo thư mục `Datasets` và lưu CSV vào đó.
+Mở terminal trong thư mục gốc của repo. Tải [final.csv](https://github.com/DYouth572/predicting_house_prices/blob/ed3795056a094ce19ba7a30ef7e0c301056f5a13/Datasets/final.csv), lưu tệp tại `data/final.csv`.
 
 ```powershell
 py -m venv .venv
@@ -27,7 +27,7 @@ Có thể mở `notebooks/M2_Khanh_Nguyen.ipynb` bằng VS Code với kernel tr�
    save_test_predictions(actual, predictions, "results/M1_test_predictions.csv")
    ```
 
-3. Chạy lại M2 để tạo `results/model_comparison.csv`. Hàm tổng hợp đối chiếu ID và giá thực tế của tập test, đồng thời căn lại thứ tự dòng trước khi chấm. Điền số chênh lệch MAE giữa các mô hình vào báo cáo sau khi nhận đủ kết quả.
+3. Chạy `python -m src.train_m3 --csv data/final.csv` để tái tạo bảng tổng hợp `results/model_comparison.csv`. Chạy riêng M2 chỉ in bảng ra terminal. Hàm tổng hợp đối chiếu ID và giá thực tế của tập test, đồng thời căn lại thứ tự dòng trước khi chấm. Điền số chênh lệch MAE giữa các mô hình vào báo cáo sau khi nhận đủ kết quả.
 4. Để chọn mô hình cho app, so sánh MAE kiểm định chéo trên train cùng các fold `KFold(n_splits=5, shuffle=True, random_state=42)`. Bảng test dùng để báo cáo kết quả cuối.
 
 Thư mục `results/` kèm theo chứa kết quả chạy thử trên dữ liệu tham khảo. Sau khi thống nhất tập chia, tạo lại kết quả bằng dữ liệu chính thức của nhóm.

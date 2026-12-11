@@ -60,7 +60,6 @@ def run_m2(train, test, output_dir):
     coefficients.to_csv(output_dir / "M2_coefficients.csv", index=False)
 
     comparison = compare_test_predictions(output_dir, test_target)
-    comparison.to_csv(output_dir / "model_comparison.csv", index=False, na_rep="")
     return comparison, coefficients, reference_type, cv_mae
 
 
