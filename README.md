@@ -16,9 +16,9 @@ Không dùng đơn giá làm đặc trưng vì đơn giá tham gia xây dựng b
 
 | Thành viên | Phụ trách | Tệp liên quan | Tỉ lệ đóng góp |
 |---|---|---|---:|
-| Dương Châu Phát (24127480) | Dữ liệu, chia tập chung, M1 | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` | 1/3 (≈ 33,33%) |
-| Nguyễn Tuấn Khanh (24127415) | M2, hàm đánh giá chung, so sánh kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` | 1/3 (≈ 33,33%) |
-| Lê Văn Quốc Khánh (24127418) | M3, Streamlit, video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` | 1/3 (≈ 33,33%) |
+| Dương Châu Phát (24127480) | Dữ liệu, chia tập chung, M1 | `data/`, `notebooks/M1_Duong_Chau_Phat.ipynb`, `reports/m1.md` | 33,33% |
+| Nguyễn Tuấn Khanh (24127415) | M2, hàm đánh giá chung, so sánh kết quả | `src/`, `notebooks/M2_Khanh_Nguyen.ipynb`, `reports/m2.md` | 33,33% |
+| Lê Văn Quốc Khánh (24127418) | M3, Streamlit, video demo | `notebooks/M3_Khanh_Le.ipynb`, `app/`, `reports/m3.md` | 33,33% |
 
 Tổng tỉ lệ đóng góp: 100%. Ba thành viên đóng góp bằng nhau (mỗi người 1/3); phần trăm được làm tròn đến hai chữ số thập phân.
 
